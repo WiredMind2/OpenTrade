@@ -283,6 +283,21 @@ pytest -v
 - **WebSocket Tests**: Real-time communication testing
 - **Script Execution Tests**: Background task and pipeline validation
 
+### Measured Results
+
+Last measured 2026-12-25 (details, caveats and raw files in [docs/BENCHMARKS.md](docs/BENCHMARKS.md)):
+
+- Backend: `354 passed, 2 skipped`, 60% statement coverage of `backend/`. Frontend: 33 Jest tests pass and the Vite build succeeds.
+- 13 registered strategies; 12 were backtested on 7 US stocks (2022-01-03 to 2026-12-23) in 1 to 3 CPU seconds each, apart from two slow ones (17 s and 66 s).
+- At default parameters and the default 0.5% commission, 3 of the 12 strategies finish positive and none beats equal-weight buy and hold. This is an engineering check, not a trading result.
+
+Reproduce:
+
+```powershell
+python -m pytest tests backend/tests --timeout=120 --cov --cov-report=term
+python -m backend.scripts.benchmark_strategies --out-dir docs/benchmarks   # needs internet (yfinance)
+```
+
 ## 📈 Usage Examples
 
 ### Making Predictions

@@ -56,6 +56,7 @@ class RLDirectionalStrategy(BaseStrategy):
             "gamma": param_float(0.99, "Discount factor for one-step TD backup"),
             "n_return_bins": param_int(5, "Bins per return axis (state space size = n_return_bins^2)"),
             "return_clip": param_float(0.05, "Clip cumulative returns to [-clip, clip] before binning"),
+            "seed": param_int(-1, "Random seed for exploration and Q init (-1 = nondeterministic)"),
             "online_q_updates": param_bool(
                 True,
                 "If false, use fixed epsilon-greedy over a randomly initialized Q table (no TD updates)",
@@ -85,6 +86,7 @@ class RLDirectionalStrategy(BaseStrategy):
         n_return_bins = max(2, min(int(p.get("n_return_bins", 5)), 32))
         return_clip = max(float(p.get("return_clip", 0.05)), 1e-6)
         online_q_updates = bool(p.get("online_q_updates", True))
+        seed = int(p.get("seed", -1))
         return {
             "short_window": short_window,
             "long_window": long_window,
@@ -95,6 +97,7 @@ class RLDirectionalStrategy(BaseStrategy):
             "n_return_bins": n_return_bins,
             "return_clip": return_clip,
             "online_q_updates": online_q_updates,
+            "seed": seed,
         }
 
     def get_capability_profile(self) -> Dict[str, Any]:
@@ -114,6 +117,7 @@ class RLDirectionalStrategy(BaseStrategy):
                 ("n_return_bins", n["n_return_bins"]),
                 ("return_clip", n["return_clip"]),
                 ("online_q_updates", n["online_q_updates"]),
+                ("seed", n["seed"]),
             )
 
             def __init__(self):
@@ -125,7 +129,8 @@ class RLDirectionalStrategy(BaseStrategy):
                     pass
                 nb = int(self.p.n_return_bins)
                 n_states = nb * nb
-                rng = np.random.default_rng()
+                rng = np.random.default_rng(int(self.p.seed) if int(self.p.seed) >= 0 else None)
+                self._rng = rng
                 self._Q = [
                     rng.standard_normal((n_states, 3)).astype(np.float64) * 0.01
                     for _ in self.datas
@@ -143,8 +148,8 @@ class RLDirectionalStrategy(BaseStrategy):
                 return c0 / c_past - 1.0
 
             def _pick_action(self, qi: int, state_idx: int) -> int:
-                if np.random.random() < float(self.p.epsilon):
-                    return int(np.random.randint(0, 3))
+                if self._rng.random() < float(self.p.epsilon):
+                    return int(self._rng.integers(0, 3))
                 qrow = self._Q[qi][state_idx]
                 return int(np.argmax(qrow))
 
