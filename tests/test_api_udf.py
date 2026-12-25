@@ -5,7 +5,7 @@ import pytest
 import json
 from unittest.mock import Mock, patch, AsyncMock, MagicMock
 from fastapi.testclient import TestClient
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import sqlite3
 import tempfile
 import os
@@ -249,8 +249,9 @@ class TestAPIUDFEndpoints:
         # Check first bar data (should be in milliseconds)
         first_timestamp = data["t"][0]
         assert isinstance(first_timestamp, int)
-        # Convert back to check date
-        first_date = datetime.fromtimestamp(first_timestamp / 1000)
+        # The endpoint returns UTC epoch milliseconds, so decode in UTC. Decoding with the
+        # local timezone makes this test fail on any machine west of UTC.
+        first_date = datetime.fromtimestamp(first_timestamp / 1000, tz=timezone.utc)
         assert first_date.date() == datetime(2024, 1, 1).date()
 
         # Check OHLC values

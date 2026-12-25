@@ -111,6 +111,7 @@ async def broadcast_chart_update(symbol: str, resolution: str, bar_data: dict):
         }
     }
 
+    app_state = _get_app_state()
     sent_count = 0
     failed_count = 0
     disconnected = set()
