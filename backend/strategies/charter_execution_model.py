@@ -85,7 +85,20 @@ class CharterExecutionModelStrategy(BaseStrategy):
     def get_capability_profile(self) -> Dict[str, Any]:
         return capability_profile(min_history_bars=260)
 
+    def warmup_bars(self, parameters: Dict[str, Any]) -> int:
+        n = self._normalize_parameters(parameters)
+        return max(
+            n["atr_length"] + 2,
+            n["heat_length"] + 2,
+            n["liquidity_lookback"] + 2,
+            n["swing_lookback"] + 2,
+            n["shift_momentum"] + n["shift_rsi"] + 5,
+            n["slow_length"] + 5,
+            205,
+        )
+
     def create_backtrader_strategy(self, parameters: Dict[str, Any]) -> Type[bt.Strategy]:
+        min_bars = self.warmup_bars(parameters)
         normalized = self._normalize_parameters(parameters)
 
         class CharterExecutionModelBt(DecisionRecordingStrategy):
@@ -107,15 +120,7 @@ class CharterExecutionModelStrategy(BaseStrategy):
                 self._recent_pivot_low: Dict[bt.LineSeries, Optional[float]] = {d: None for d in self.datas}
                 self._plans: Dict[bt.LineSeries, Dict[str, Any]] = {}
 
-                self._min_bars = max(
-                    self.p.atr_length + 2,
-                    self.p.heat_length + 2,
-                    self.p.liquidity_lookback + 2,
-                    self.p.swing_lookback + 2,
-                    self.p.shift_momentum + self.p.shift_rsi + 5,
-                    self.p.slow_length + 5,
-                    205,
-                )
+                self._min_bars = min_bars
 
             def _rolling_max(self, line: bt.LineSeries, lookback: int) -> float:
                 use = min(lookback, len(line) - 1)

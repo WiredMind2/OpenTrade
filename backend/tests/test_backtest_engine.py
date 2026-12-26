@@ -90,6 +90,9 @@ def _init_backtest_tables(conn: sqlite3.Connection) -> None:
 
 
 class _DummyStrategy:
+    def warmup_bars(self, parameters):
+        return 0
+
     def create_backtrader_strategy(self, parameters):
         return object
 

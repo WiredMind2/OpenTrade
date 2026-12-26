@@ -1,9 +1,10 @@
 """
 Benchmark every registered strategy through the real backtest code path.
 
-Downloads daily prices for a fixed universe with yfinance into a throwaway SQLite
-database (or reuses --db), then calls ``run_backtest_background`` (the function the API
-runs) once per strategy x period x cost scenario. Writes a JSON file and a Markdown table.
+Downloads daily prices for a fixed universe with yfinance (or reads the prices in --db),
+copies them into a throwaway SQLite database, then calls ``run_backtest_background`` (the
+function the API runs) once per strategy x period x cost scenario. Writes a JSON file and a
+Markdown table. The --db file never receives benchmark runs.
 
 Usage (from the repository root):
   python -m backend.scripts.benchmark_strategies --out-dir docs/benchmarks
@@ -19,6 +20,7 @@ import hashlib
 import json
 import logging
 import math
+import os
 import sqlite3
 import sys
 import tempfile
@@ -53,6 +55,7 @@ COST_SCENARIOS = {
 }
 
 INITIAL_CAPITAL = 100_000.0
+MAX_TICKERS = 10  # run_backtest_background trades at most the first 10 tickers
 SKIP_STRATEGIES = {
     # Needs trained models and ingested news predictions that a price-only database lacks.
     "sentiment_ml": "requires trained models and news predictions (no price-only run possible)",
@@ -88,9 +91,12 @@ def download_prices(tickers: List[str]) -> pd.DataFrame:
 
 
 def build_database(db_path: str, prices: pd.DataFrame) -> None:
+    """Write schema and prices to a side file, then move it into place once complete."""
     from backend.db.variant_schema import ensure_variant_schema
 
-    conn = sqlite3.connect(db_path)
+    partial = f"{db_path}.partial-{os.getpid()}"
+    Path(partial).unlink(missing_ok=True)
+    conn = sqlite3.connect(partial)
     try:
         conn.executescript((ROOT / "db" / "schema.sql").read_text(encoding="utf-8"))
         ensure_variant_schema(conn)
@@ -107,6 +113,16 @@ def build_database(db_path: str, prices: pd.DataFrame) -> None:
         conn.commit()
     finally:
         conn.close()
+    os.replace(partial, db_path)
+
+
+def copy_database(source: str, target: str) -> None:
+    src, dst = sqlite3.connect(source), sqlite3.connect(target)
+    try:
+        src.backup(dst)
+    finally:
+        dst.close()
+        src.close()
 
 
 def dataset_fingerprint(db_path: str) -> Dict[str, Any]:
@@ -128,17 +144,27 @@ def dataset_fingerprint(db_path: str) -> Dict[str, Any]:
 
 
 def curve_metrics(curve: List[Dict[str, Any]], start_iso: str) -> Dict[str, float]:
-    """Daily Sharpe (rf = 0, sqrt(252)) and max drawdown from the stored equity curve."""
+    """Return, daily Sharpe (rf = 0, sqrt(252)) and max drawdown inside the period.
+
+    The engine also trades on warmup bars before the period, so its own total return is
+    not the period return. Measured from the first session's close to the last one's,
+    like ``buy_and_hold``.
+    """
     points = [(p["date"], float(p["value"])) for p in curve if str(p["date"])[:10] >= start_iso]
     if len(points) < 3:
-        return {"sharpe_daily": 0.0, "max_drawdown": 0.0, "bars": len(points)}
+        return {"total_return": 0.0, "sharpe_daily": 0.0, "max_drawdown": 0.0, "bars": len(points)}
     values = np.array([v for _, v in points], dtype=float)
     rets = np.diff(values) / np.maximum(values[:-1], 1e-9)
     sd = float(np.std(rets, ddof=1))
     sharpe = float(np.mean(rets) / sd * math.sqrt(252)) if sd > 0 else 0.0
     peak = np.maximum.accumulate(values)
     max_dd = float(np.max((peak - values) / np.maximum(peak, 1e-9)))
-    return {"sharpe_daily": sharpe, "max_drawdown": max_dd, "bars": len(points)}
+    return {
+        "total_return": float(values[-1] / values[0] - 1.0),
+        "sharpe_daily": sharpe,
+        "max_drawdown": max_dd,
+        "bars": len(points),
+    }
 
 
 def buy_and_hold(db_path: str, start: str, end: str) -> Dict[str, float]:
@@ -230,7 +256,8 @@ async def run_one(
         "status": "completed",
         "wall_seconds": round(wall, 3),
         "cpu_seconds": round(cpu, 3),
-        "total_return": row[1],
+        "total_return": own["total_return"],
+        "total_return_with_warmup": row[1],
         "annualized_return": row[2],
         "sharpe_repo": row[3],
         "sharpe_daily": own["sharpe_daily"],
@@ -243,7 +270,18 @@ async def run_one(
     }
 
 
-async def run_all(args: argparse.Namespace, db_path: str) -> Dict[str, Any]:
+def select(requested: Optional[str], known: Dict[str, Any], label: str) -> Dict[str, Any]:
+    """Keep the comma-separated names in ``requested`` (all when empty); reject unknown ones."""
+    names = [n.strip() for n in requested.split(",") if n.strip()] if requested else list(known)
+    unknown = [n for n in names if n not in known]
+    if unknown:
+        raise SystemExit(f"Unknown {label}: {', '.join(unknown)}. Expected: {', '.join(known)}")
+    return {n: known[n] for n in names}
+
+
+async def run_all(
+    args: argparse.Namespace, db_path: str, periods: Dict[str, Any], scenarios: Dict[str, Any]
+) -> Dict[str, Any]:
     from backend.main import app_state
     from backend.strategies import strategy_registry
 
@@ -258,13 +296,9 @@ async def run_all(args: argparse.Namespace, db_path: str) -> Dict[str, Any]:
             results[name] = {"skipped": SKIP_STRATEGIES[name]}
             continue
         results[name] = {}
-        for scenario, costs in COST_SCENARIOS.items():
-            if args.scenarios and scenario not in args.scenarios.split(","):
-                continue
+        for scenario, costs in scenarios.items():
             results[name][scenario] = {}
-            for period, (start, end) in PERIODS.items():
-                if args.periods and period not in args.periods.split(","):
-                    continue
+            for period, (start, end) in periods.items():
                 res = await run_one(name, db_path, start, end, costs, app_state)
                 results[name][scenario][period] = res
                 print(
@@ -274,7 +308,7 @@ async def run_all(args: argparse.Namespace, db_path: str) -> Dict[str, Any]:
                     flush=True,
                 )
 
-    benchmarks = {p: buy_and_hold(db_path, s, e) for p, (s, e) in PERIODS.items()}
+    benchmarks = {p: buy_and_hold(db_path, s, e) for p, (s, e) in periods.items()}
     return {"strategies": results, "buy_and_hold_equal_weight": benchmarks, "registered": names}
 
 
@@ -307,7 +341,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument(
         "--db",
-        help="SQLite DB path. Reused if it exists; otherwise prices are downloaded into it and kept",
+        help="SQLite price database. Read if it exists; otherwise prices are downloaded into it",
     )
     parser.add_argument("--tickers", default=",".join(DEFAULT_TICKERS))
     parser.add_argument("--out-dir", default="docs/benchmarks")
@@ -319,23 +353,31 @@ def main() -> None:
     logging.disable(logging.INFO)
     tickers = [t.strip().upper() for t in args.tickers.split(",") if t.strip()]
 
-    tmp: Optional[tempfile.TemporaryDirectory] = None
-    if args.db:
-        db_path = args.db
-    else:
-        tmp = tempfile.TemporaryDirectory()
-        db_path = str(Path(tmp.name) / "benchmark.db")
-    if not Path(db_path).exists():
-        print(f"Downloading prices for {tickers} with yfinance ...", flush=True)
-        build_database(db_path, download_prices(tickers))
+    periods = select(args.periods, PERIODS, "period")
+    scenarios = select(args.scenarios, COST_SCENARIOS, "scenario")
 
-    payload = asyncio.run(run_all(args, db_path))
+    tmp = tempfile.TemporaryDirectory()
+    source = args.db or str(Path(tmp.name) / "prices.db")
+    if not Path(source).exists():
+        if len(tickers) > MAX_TICKERS:
+            raise SystemExit(f"{len(tickers)} tickers given; the backtest engine trades at most {MAX_TICKERS}")
+        print(f"Downloading prices for {tickers} with yfinance ...", flush=True)
+        build_database(source, download_prices(tickers))
+    db_path = str(Path(tmp.name) / "benchmark.db")
+    copy_database(source, db_path)
+    dataset = dataset_fingerprint(db_path)
+    if len(dataset["tickers"]) > MAX_TICKERS:
+        raise SystemExit(
+            f"{source} holds {len(dataset['tickers'])} tickers; the backtest engine trades at most {MAX_TICKERS}"
+        )
+
+    payload = asyncio.run(run_all(args, db_path, periods, scenarios))
     payload["meta"] = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "initial_capital": INITIAL_CAPITAL,
-        "periods": PERIODS,
-        "cost_scenarios": COST_SCENARIOS,
-        "dataset": dataset_fingerprint(db_path),
+        "periods": periods,
+        "cost_scenarios": scenarios,
+        "dataset": dataset,
         "python": sys.version.split()[0],
         "platform": sys.platform,
     }
@@ -343,11 +385,10 @@ def main() -> None:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "strategy_benchmark.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    tables = [f"### Scenario: {s}\n\n{markdown_table(payload, s)}\n" for s in COST_SCENARIOS]
+    tables = [f"### Scenario: {s}\n\n{markdown_table(payload, s)}\n" for s in scenarios]
     (out_dir / "strategy_benchmark.md").write_text("\n".join(tables), encoding="utf-8")
     print(f"Wrote {out_dir / 'strategy_benchmark.json'} and strategy_benchmark.md")
-    if tmp is not None:
-        tmp.cleanup()
+    tmp.cleanup()
 
 
 if __name__ == "__main__":

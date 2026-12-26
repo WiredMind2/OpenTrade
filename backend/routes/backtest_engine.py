@@ -689,6 +689,13 @@ def _merge_backtest_run_metrics(
             conn.close()
 
 
+def _feed_lookback_days(min_bars_required: int, warmup_bars: int) -> int:
+    """Calendar days of price history to load before the backtest window."""
+    # About 1.45 calendar days per trading session, plus a margin for holidays.
+    warmup_days = int(warmup_bars * 1.45) + 10 if warmup_bars > 0 else 0
+    return max(min_bars_required * 3, 60, warmup_days)
+
+
 async def run_backtest_background(
     backtest_id: str,
     strategy_name: str,
@@ -797,7 +804,9 @@ async def run_backtest_background(
             int(parameters.get("momentum_lookback", 0) or 0),
             2,
         )
-        lookback_days = max(min_bars_required * 3, 60)
+        lookback_days = _feed_lookback_days(
+            min_bars_required, int(strategy.warmup_bars(strategy_parameters))
+        )
         feed_start_date = (start_date - timedelta(days=lookback_days)).date().isoformat()
         added_feeds = 0
         price_frames: Dict[str, pd.DataFrame] = {}

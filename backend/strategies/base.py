@@ -37,6 +37,10 @@ class BaseStrategy(ABC):
             "supported_objectives": ["balanced", "sharpe", "return", "drawdown"],
         }
 
+    def warmup_bars(self, parameters: Dict[str, Any]) -> int:
+        """Bars needed before the first possible trade, beyond the common window parameters."""
+        return 0
+
     def preferred_optimizer_engine(self) -> str:
         """
         Canonical optimizer engine selector.

@@ -87,7 +87,18 @@ class ConcordanceRegimeSynthesisStrategy(BaseStrategy):
     def get_capability_profile(self) -> Dict[str, Any]:
         return capability_profile(min_history_bars=260)
 
+    def warmup_bars(self, parameters: Dict[str, Any]) -> int:
+        n = self._normalize_parameters(parameters)
+        return max(
+            60,
+            n["lattice_lookback"] + 5,
+            n["pressure_normalize"] + 5,
+            n["ma_length"] + 5,
+            (2 * n["regime_swing_length"]) + 5,
+        )
+
     def create_backtrader_strategy(self, parameters: Dict[str, Any]) -> Type[bt.Strategy]:
+        min_bars = self.warmup_bars(parameters)
         normalized = self._normalize_parameters(parameters)
 
         class ConcordanceRegimeSynthesisBt(DecisionRecordingStrategy):
@@ -120,13 +131,7 @@ class ConcordanceRegimeSynthesisStrategy(BaseStrategy):
                 self._short_stop: Dict[bt.LineSeries, Optional[float]] = {d: None for d in self.datas}
                 self._short_target: Dict[bt.LineSeries, Optional[float]] = {d: None for d in self.datas}
 
-                self._min_bars = max(
-                    60,
-                    self.p.lattice_lookback + 5,
-                    self.p.pressure_normalize + 5,
-                    self.p.ma_length + 5,
-                    (2 * self.p.regime_swing_length) + 5,
-                )
+                self._min_bars = min_bars
 
             def _rolling_max(self, line: bt.LineSeries, lookback: int) -> float:
                 use = min(lookback, len(line) - 1)

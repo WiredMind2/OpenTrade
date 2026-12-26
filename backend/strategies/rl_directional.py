@@ -56,7 +56,7 @@ class RLDirectionalStrategy(BaseStrategy):
             "gamma": param_float(0.99, "Discount factor for one-step TD backup"),
             "n_return_bins": param_int(5, "Bins per return axis (state space size = n_return_bins^2)"),
             "return_clip": param_float(0.05, "Clip cumulative returns to [-clip, clip] before binning"),
-            "seed": param_int(-1, "Random seed for exploration and Q init (-1 = nondeterministic)"),
+            "seed": param_int(-1, "Random seed for exploration and Q init (any negative value = nondeterministic)"),
             "online_q_updates": param_bool(
                 True,
                 "If false, use fixed epsilon-greedy over a randomly initialized Q table (no TD updates)",
