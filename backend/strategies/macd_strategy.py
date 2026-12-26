@@ -177,6 +177,9 @@ class MACDStrategy(BaseStrategy):
     def get_capability_profile(self) -> Dict[str, Any]:
         return capability_profile(min_history_bars=250)
 
+    def warmup_bars(self, parameters: Dict[str, Any]) -> int:
+        return int(self._normalize_parameters(parameters)["ema_period"])
+
     def create_backtrader_strategy(self, parameters: Dict[str, Any]) -> Type[bt.Strategy]:
         """Create and return a Backtrader strategy class with MACD logic."""
         normalized = self._normalize_parameters(parameters)

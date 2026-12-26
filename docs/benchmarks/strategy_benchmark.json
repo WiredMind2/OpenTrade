@@ -1,0 +1,1330 @@
+{
+  "strategies": {
+    "charter_execution_model": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 43.998,
+          "cpu_seconds": 39.734,
+          "total_return": -0.19394360042970338,
+          "total_return_with_warmup": -0.19394360042970338,
+          "annualized_return": -0.03648046195119936,
+          "sharpe_repo": -0.9800255095494013,
+          "sharpe_daily": -0.547527008623233,
+          "max_drawdown_repo": 0.22461999918724732,
+          "max_drawdown_curve": 0.22461999918724737,
+          "win_rate": 0.32653061224489793,
+          "total_trades": 196,
+          "volatility": 0.07126131009758109,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 21.234,
+          "cpu_seconds": 19.984,
+          "total_return": -0.010328742099302346,
+          "total_return_with_warmup": -0.010328742099302327,
+          "annualized_return": -0.003117300951479145,
+          "sharpe_repo": -0.31459142523437456,
+          "sharpe_daily": -0.0037050567339547346,
+          "max_drawdown_repo": 0.10650805832756281,
+          "max_drawdown_curve": 0.10650805832756281,
+          "win_rate": 0.39285714285714285,
+          "total_trades": 112,
+          "volatility": 0.08092186682434319,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 21.88,
+          "cpu_seconds": 18.844,
+          "total_return": -0.1953788916473722,
+          "total_return_with_warmup": -0.1953788916473722,
+          "annualized_return": -0.06357356115689247,
+          "sharpe_repo": -1.3416086795480933,
+          "sharpe_daily": -1.5002929606826618,
+          "max_drawdown_repo": 0.20437337493907268,
+          "max_drawdown_curve": 0.20437337493907268,
+          "win_rate": 0.23863636363636365,
+          "total_trades": 88,
+          "volatility": 0.05299869326780571,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 46.63,
+          "cpu_seconds": 39.234,
+          "total_return": -0.06694999940345192,
+          "total_return_with_warmup": -0.06694999940345195,
+          "annualized_return": -0.011873350356141376,
+          "sharpe_repo": -0.43775417073273926,
+          "sharpe_daily": -0.1513703873615069,
+          "max_drawdown_repo": 0.15326273467683993,
+          "max_drawdown_curve": 0.15326273467683993,
+          "win_rate": 0.32653061224489793,
+          "total_trades": 196,
+          "volatility": 0.07105829077732849,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 22.011,
+          "cpu_seconds": 19.344,
+          "total_return": 0.07388527125890154,
+          "total_return_with_warmup": 0.07388527125890149,
+          "annualized_return": 0.021667389318839367,
+          "sharpe_repo": 0.22401911860547347,
+          "sharpe_daily": 0.3716617227782956,
+          "max_drawdown_repo": 0.08912347219660147,
+          "max_drawdown_curve": 0.08912347219660147,
+          "win_rate": 0.39285714285714285,
+          "total_trades": 112,
+          "volatility": 0.08074282208424828,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 20.371,
+          "cpu_seconds": 19.875,
+          "total_return": -0.14211672861498703,
+          "total_return_with_warmup": -0.1421167286149871,
+          "annualized_return": -0.045260744419839315,
+          "sharpe_repo": -1.1498211099214979,
+          "sharpe_daily": -1.0522214856923962,
+          "max_drawdown_repo": 0.1537849997733574,
+          "max_drawdown_curve": 0.1537849997733574,
+          "win_rate": 0.23863636363636365,
+          "total_trades": 88,
+          "volatility": 0.05285053097264116,
+          "curve_bars": 624
+        }
+      }
+    },
+    "concordance_regime_synthesis": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 161.016,
+          "cpu_seconds": 143.453,
+          "total_return": -0.7417423715809692,
+          "total_return_with_warmup": -0.7393659711590098,
+          "annualized_return": -0.2177200415237138,
+          "sharpe_repo": -1.6239358490579054,
+          "sharpe_daily": -1.7836864596331048,
+          "max_drawdown_repo": 0.7434280588989778,
+          "max_drawdown_curve": 0.7425195453970037,
+          "win_rate": 0.31323631323631324,
+          "total_trades": 1443,
+          "volatility": 0.14304176806251495,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 95.256,
+          "cpu_seconds": 73.531,
+          "total_return": -0.4112360426430157,
+          "total_return_with_warmup": -0.4058184333926608,
+          "annualized_return": -0.1593025602399389,
+          "sharpe_repo": -1.1915582482230906,
+          "sharpe_daily": -1.2737598966657067,
+          "max_drawdown_repo": 0.4270217664636958,
+          "max_drawdown_curve": 0.42499286782703616,
+          "win_rate": 0.3385939741750359,
+          "total_trades": 697,
+          "volatility": 0.14963005338576718,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 100.262,
+          "cpu_seconds": 72.188,
+          "total_return": -0.5541796714839172,
+          "total_return_with_warmup": -0.5492188450334327,
+          "annualized_return": -0.234329852655575,
+          "sharpe_repo": -1.3036223819699413,
+          "sharpe_daily": -2.3339113070182393,
+          "max_drawdown_repo": 0.5717750571706695,
+          "max_drawdown_curve": 0.5717750571706695,
+          "win_rate": 0.29365079365079366,
+          "total_trades": 756,
+          "volatility": 0.1289659126575489,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 171.05,
+          "cpu_seconds": 139.891,
+          "total_return": -0.26131055261156033,
+          "total_return_with_warmup": -0.25004993937562964,
+          "annualized_return": -0.051188763135108235,
+          "sharpe_repo": -0.47201821059282234,
+          "sharpe_daily": -0.3401973308114359,
+          "max_drawdown_repo": 0.34231775925789565,
+          "max_drawdown_curve": 0.34231775925789565,
+          "win_rate": 0.3991683991683992,
+          "total_trades": 1443,
+          "volatility": 0.14352061689960682,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 122.781,
+          "cpu_seconds": 71.594,
+          "total_return": -0.014257814330628227,
+          "total_return_with_warmup": 0.0007688813158398261,
+          "annualized_return": 0.00025622811349306824,
+          "sharpe_repo": -0.11050183848146179,
+          "sharpe_daily": 0.04171000257892191,
+          "max_drawdown_repo": 0.18202706099749993,
+          "max_drawdown_curve": 0.18202706099749993,
+          "win_rate": 0.4103299856527977,
+          "total_trades": 697,
+          "volatility": 0.1490023317650362,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 82.922,
+          "cpu_seconds": 72.062,
+          "total_return": -0.22452218087655085,
+          "total_return_with_warmup": -0.2127192913277018,
+          "annualized_return": -0.07701983254789754,
+          "sharpe_repo": -0.5321131070343565,
+          "sharpe_daily": -0.6879015740769874,
+          "max_drawdown_repo": 0.2602227374251624,
+          "max_drawdown_curve": 0.2602227374251624,
+          "win_rate": 0.3968253968253968,
+          "total_trades": 756,
+          "volatility": 0.12889498081635817,
+          "curve_bars": 624
+        }
+      }
+    },
+    "cross_sectional_ls": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 4.29,
+          "cpu_seconds": 3.453,
+          "total_return": -0.5472053651013056,
+          "total_return_with_warmup": -0.5624651036146477,
+          "annualized_return": -0.1469085770168886,
+          "sharpe_repo": -2.289226422844674,
+          "sharpe_daily": -2.9219188656486192,
+          "max_drawdown_repo": 0.5635347775565711,
+          "max_drawdown_curve": 0.5483009095792468,
+          "win_rate": 0.30364372469635625,
+          "total_trades": 741,
+          "volatility": 0.053916271554028755,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 2.001,
+          "cpu_seconds": 1.703,
+          "total_return": -0.30278677329096015,
+          "total_return_with_warmup": -0.326283720267825,
+          "annualized_return": -0.134866196282618,
+          "sharpe_repo": -1.9310230595519773,
+          "sharpe_daily": -2.792222506155179,
+          "max_drawdown_repo": 0.3266587598408483,
+          "max_drawdown_curve": 0.3031572503761354,
+          "win_rate": 0.3183023872679045,
+          "total_trades": 377,
+          "volatility": 0.05127575931645316,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 1.905,
+          "cpu_seconds": 1.766,
+          "total_return": -0.35344886538615083,
+          "total_return_with_warmup": -0.3658436144317026,
+          "annualized_return": -0.1540641273230921,
+          "sharpe_repo": -2.1030638978054697,
+          "sharpe_daily": -3.0785460704695398,
+          "max_drawdown_repo": 0.3725565201384719,
+          "max_drawdown_curve": 0.36642957585042546,
+          "win_rate": 0.2868217054263566,
+          "total_trades": 387,
+          "volatility": 0.055383295450438075,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 8.79,
+          "cpu_seconds": 3.609,
+          "total_return": -0.21999467425434882,
+          "total_return_with_warmup": -0.22982323486511624,
+          "annualized_return": -0.0489563603904662,
+          "sharpe_repo": -1.113742702577591,
+          "sharpe_daily": -0.9155673552329107,
+          "max_drawdown_repo": 0.2335339896591214,
+          "max_drawdown_curve": 0.22653148908099038,
+          "win_rate": 0.3832658569500675,
+          "total_trades": 741,
+          "volatility": 0.052852571041308034,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 6.259,
+          "cpu_seconds": 2.406,
+          "total_return": -0.088619008746605,
+          "total_return_with_warmup": -0.1001029858636488,
+          "annualized_return": -0.037950622485322286,
+          "sharpe_repo": -1.253453544701474,
+          "sharpe_daily": -0.719169273020742,
+          "max_drawdown_repo": 0.11064077882929821,
+          "max_drawdown_curve": 0.10251551511715494,
+          "win_rate": 0.41379310344827586,
+          "total_trades": 377,
+          "volatility": 0.04983286018172407,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 3.585,
+          "cpu_seconds": 1.938,
+          "total_return": -0.1495092255692304,
+          "total_return_with_warmup": -0.15156029443766877,
+          "annualized_return": -0.05858928474816946,
+          "sharpe_repo": -1.1709650178087812,
+          "sharpe_daily": -1.1396381501692274,
+          "max_drawdown_repo": 0.1978864989646547,
+          "max_drawdown_curve": 0.19788649896465474,
+          "win_rate": 0.35400516795865633,
+          "total_trades": 387,
+          "volatility": 0.05464183851056824,
+          "curve_bars": 624
+        }
+      }
+    },
+    "macd": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 6.934,
+          "cpu_seconds": 3.219,
+          "total_return": -0.1437214705333435,
+          "total_return_with_warmup": -0.14371782532500277,
+          "annualized_return": -0.026478504164015516,
+          "sharpe_repo": -0.500503194517641,
+          "sharpe_daily": -0.4158777633135296,
+          "max_drawdown_repo": 0.16158205092841918,
+          "max_drawdown_curve": 0.16158205092841918,
+          "win_rate": 0.40217391304347827,
+          "total_trades": 92,
+          "volatility": 0.06933396737612223,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 2.77,
+          "cpu_seconds": 1.672,
+          "total_return": -0.04938507793944835,
+          "total_return_with_warmup": -0.049381031137708635,
+          "annualized_return": -0.015203498801093441,
+          "sharpe_repo": -0.6179009509511951,
+          "sharpe_daily": -0.2511025519410635,
+          "max_drawdown_repo": 0.13902681460866678,
+          "max_drawdown_curve": 0.13902681460866678,
+          "win_rate": 0.44,
+          "total_trades": 50,
+          "volatility": 0.07094996713835779,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 1.659,
+          "cpu_seconds": 1.641,
+          "total_return": -0.091768206597299,
+          "total_return_with_warmup": -0.09176820659729899,
+          "annualized_return": -0.0288016991026369,
+          "sharpe_repo": -0.479105865259897,
+          "sharpe_daily": -0.5389578571950935,
+          "max_drawdown_repo": 0.16107073902158967,
+          "max_drawdown_curve": 0.16107073902158967,
+          "win_rate": 0.37209302325581395,
+          "total_trades": 43,
+          "volatility": 0.06751568458167871,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 3.051,
+          "cpu_seconds": 2.984,
+          "total_return": -0.0562358450959195,
+          "total_return_with_warmup": -0.055350966247456675,
+          "annualized_return": -0.009800211582237416,
+          "sharpe_repo": -0.278034970311724,
+          "sharpe_daily": -0.13490177381914484,
+          "max_drawdown_repo": 0.12295902558815083,
+          "max_drawdown_curve": 0.12295902558815082,
+          "win_rate": 0.40217391304347827,
+          "total_trades": 92,
+          "volatility": 0.06880944948508201,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 1.559,
+          "cpu_seconds": 1.469,
+          "total_return": -0.0034267166060063525,
+          "total_return_with_warmup": -0.0024923236066153914,
+          "annualized_return": -0.0007546365147493134,
+          "sharpe_repo": -0.3309362912000376,
+          "sharpe_daily": 0.015741000487333807,
+          "max_drawdown_repo": 0.11134126052103584,
+          "max_drawdown_curve": 0.11134126052103584,
+          "win_rate": 0.44,
+          "total_trades": 50,
+          "volatility": 0.07042087910520639,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 1.845,
+          "cpu_seconds": 1.688,
+          "total_return": -0.04628317327864151,
+          "total_return_with_warmup": -0.04628317327864148,
+          "annualized_return": -0.01428481717319305,
+          "sharpe_repo": -0.34437626760219125,
+          "sharpe_daily": -0.24999203843431037,
+          "max_drawdown_repo": 0.12367642538980783,
+          "max_drawdown_curve": 0.12367642538980785,
+          "win_rate": 0.37209302325581395,
+          "total_trades": 43,
+          "volatility": 0.06711334146557137,
+          "curve_bars": 624
+        }
+      }
+    },
+    "mean_reversion": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 2.745,
+          "cpu_seconds": 2.672,
+          "total_return": -0.03233862032895707,
+          "total_return_with_warmup": -0.015504564235125145,
+          "annualized_return": -0.002999121605713159,
+          "sharpe_repo": -0.4421879457694394,
+          "sharpe_daily": -0.20359023663694695,
+          "max_drawdown_repo": 0.0555462479232202,
+          "max_drawdown_curve": 0.0555462479232202,
+          "win_rate": 0.6511627906976745,
+          "total_trades": 129,
+          "volatility": 0.030172087634544133,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 1.412,
+          "cpu_seconds": 1.344,
+          "total_return": -0.019052899246481236,
+          "total_return_with_warmup": -0.001987716253665858,
+          "annualized_return": -0.0007295779564417356,
+          "sharpe_repo": -0.3358322091924184,
+          "sharpe_daily": -0.2293617115558041,
+          "max_drawdown_repo": 0.0555462479232202,
+          "max_drawdown_curve": 0.0555462479232202,
+          "win_rate": 0.703125,
+          "total_trades": 64,
+          "volatility": 0.03129444907672935,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 1.455,
+          "cpu_seconds": 1.359,
+          "total_return": -0.013362321801092869,
+          "total_return_with_warmup": -0.013362321801092912,
+          "annualized_return": -0.00492950821170006,
+          "sharpe_repo": -0.8347658965780019,
+          "sharpe_daily": -0.17260270701485958,
+          "max_drawdown_repo": 0.04219512441479126,
+          "max_drawdown_curve": 0.04219512441479126,
+          "win_rate": 0.6,
+          "total_trades": 65,
+          "volatility": 0.028316204884287082,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 4.118,
+          "cpu_seconds": 2.797,
+          "total_return": 0.03173273970459478,
+          "total_return_with_warmup": 0.05236681616957125,
+          "annualized_return": 0.00985951442273289,
+          "sharpe_repo": -0.046395547011958554,
+          "sharpe_daily": 0.22314145501105562,
+          "max_drawdown_repo": 0.045447055440820734,
+          "max_drawdown_curve": 0.045447055440820734,
+          "win_rate": 0.689922480620155,
+          "total_trades": 129,
+          "volatility": 0.030165182429963935,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 1.765,
+          "cpu_seconds": 1.422,
+          "total_return": 0.011530259108383456,
+          "total_return_with_warmup": 0.03176029728576643,
+          "annualized_return": 0.01153490664768521,
+          "sharpe_repo": -0.06735513883398123,
+          "sharpe_daily": 0.16213812278720183,
+          "max_drawdown_repo": 0.045447055440820734,
+          "max_drawdown_curve": 0.045447055440820734,
+          "win_rate": 0.734375,
+          "total_trades": 64,
+          "volatility": 0.03126320401274639,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 1.35,
+          "cpu_seconds": 1.312,
+          "total_return": 0.019362785268372207,
+          "total_return_with_warmup": 0.0193627852683721,
+          "annualized_return": 0.007069747203487608,
+          "sharpe_repo": -0.24001530207246913,
+          "sharpe_daily": 0.28133988179528363,
+          "max_drawdown_repo": 0.035614051290778694,
+          "max_drawdown_curve": 0.035614051290778694,
+          "win_rate": 0.6461538461538462,
+          "total_trades": 65,
+          "volatility": 0.028309429734292967,
+          "curve_bars": 624
+        }
+      }
+    },
+    "moving_average": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 2.606,
+          "cpu_seconds": 2.391,
+          "total_return": 0.3727829764869002,
+          "total_return_with_warmup": 0.3731349610117037,
+          "annualized_return": 0.06284807902778451,
+          "sharpe_repo": 0.3336847366923192,
+          "sharpe_daily": 0.6039034519919566,
+          "max_drawdown_repo": 0.14940069766605896,
+          "max_drawdown_curve": 0.1469040919133852,
+          "win_rate": 0.3563218390804598,
+          "total_trades": 174,
+          "volatility": 0.1157887116061602,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 1.495,
+          "cpu_seconds": 1.266,
+          "total_return": 0.3435031514818785,
+          "total_return_with_warmup": 0.34384762859621204,
+          "annualized_return": 0.11450073719403116,
+          "sharpe_repo": 0.4346658271646192,
+          "sharpe_daily": 0.9421423933492958,
+          "max_drawdown_repo": 0.14940069766605896,
+          "max_drawdown_curve": 0.1469040919133852,
+          "win_rate": 0.38823529411764707,
+          "total_trades": 85,
+          "volatility": 0.1329684636920937,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 2.21,
+          "cpu_seconds": 1.297,
+          "total_return": 0.01885638720591687,
+          "total_return_with_warmup": 0.04166091566115749,
+          "annualized_return": 0.015106777640460539,
+          "sharpe_repo": 0.092143294292174,
+          "sharpe_daily": 0.12821359964636692,
+          "max_drawdown_repo": 0.11986864851270579,
+          "max_drawdown_curve": 0.11986864851270579,
+          "win_rate": 0.3548387096774194,
+          "total_trades": 93,
+          "volatility": 0.08978532659552753,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 3.45,
+          "cpu_seconds": 2.578,
+          "total_return": 0.5225963858909695,
+          "total_return_with_warmup": 0.5241041250765905,
+          "annualized_return": 0.08437379829657257,
+          "sharpe_repo": 0.4341677756176621,
+          "sharpe_daily": 0.7845865877486273,
+          "max_drawdown_repo": 0.12924015524284482,
+          "max_drawdown_curve": 0.126996999839983,
+          "win_rate": 0.3735632183908046,
+          "total_trades": 174,
+          "volatility": 0.11538725118592705,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 1.712,
+          "cpu_seconds": 1.5,
+          "total_return": 0.4086998457794755,
+          "total_return_with_warmup": 0.41009479980533653,
+          "annualized_return": 0.1343474663136566,
+          "sharpe_repo": 0.4941690861844836,
+          "sharpe_daily": 1.0853381417977435,
+          "max_drawdown_repo": 0.12924015524284482,
+          "max_drawdown_curve": 0.126996999839983,
+          "win_rate": 0.38823529411764707,
+          "total_trades": 85,
+          "volatility": 0.1325742706131296,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 1.312,
+          "cpu_seconds": 1.281,
+          "total_return": 0.08028768635144945,
+          "total_return_with_warmup": 0.1059338452405094,
+          "annualized_return": 0.03768077113204125,
+          "sharpe_repo": 0.4493809480295448,
+          "sharpe_daily": 0.3868082850581306,
+          "max_drawdown_repo": 0.11135642436695486,
+          "max_drawdown_curve": 0.11135642436695486,
+          "win_rate": 0.3870967741935484,
+          "total_trades": 93,
+          "volatility": 0.0897294527326156,
+          "curve_bars": 624
+        }
+      }
+    },
+    "pairs_trading": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 2.768,
+          "cpu_seconds": 2.578,
+          "total_return": -0.0001235226365826625,
+          "total_return_with_warmup": -0.00012352263658263837,
+          "annualized_return": -2.2655949365546526e-05,
+          "sharpe_repo": -8.005387863395883,
+          "sharpe_daily": -0.008373439773557003,
+          "max_drawdown_repo": 0.004443253511399234,
+          "max_drawdown_curve": 0.004443253511399234,
+          "win_rate": 0.5,
+          "total_trades": 14,
+          "volatility": 0.002573113218312646,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 1.376,
+          "cpu_seconds": 1.344,
+          "total_return": -0.0019609007527428,
+          "total_return_with_warmup": -0.0019609007527427455,
+          "annualized_return": -0.0006592920521964956,
+          "sharpe_repo": -9.450509448227592,
+          "sharpe_daily": -0.3598130174152204,
+          "max_drawdown_repo": 0.004443253511399234,
+          "max_drawdown_curve": 0.004443253511399234,
+          "win_rate": 0.5,
+          "total_trades": 4,
+          "volatility": 0.0021823725683659764,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 1.359,
+          "cpu_seconds": 1.344,
+          "total_return": 0.0017883464724703924,
+          "total_return_with_warmup": 0.0017883464724702935,
+          "annualized_return": 0.0006029404904761528,
+          "sharpe_repo": -10.40825033127075,
+          "sharpe_daily": 0.2496961587270886,
+          "max_drawdown_repo": 0.00394306058323581,
+          "max_drawdown_curve": 0.00394306058323581,
+          "win_rate": 0.5,
+          "total_trades": 10,
+          "volatility": 0.0028974440643307242,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 2.562,
+          "cpu_seconds": 2.422,
+          "total_return": 0.004969881375273433,
+          "total_return_with_warmup": 0.004969881375273399,
+          "annualized_return": 0.0009096625569076946,
+          "sharpe_repo": -6.1075647630522125,
+          "sharpe_daily": 0.3955839062913986,
+          "max_drawdown_repo": 0.004358769225863979,
+          "max_drawdown_curve": 0.004358769225863979,
+          "win_rate": 0.6428571428571429,
+          "total_trades": 14,
+          "volatility": 0.002530601725004854,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 1.367,
+          "cpu_seconds": 1.281,
+          "total_return": -0.000512877738208517,
+          "total_return_with_warmup": -0.0005128777382084809,
+          "annualized_return": -0.00017235627142511513,
+          "sharpe_repo": -10.036482321661545,
+          "sharpe_daily": -0.0960920160250611,
+          "max_drawdown_repo": 0.004358769225863979,
+          "max_drawdown_curve": 0.004358769225863979,
+          "win_rate": 0.75,
+          "total_trades": 4,
+          "volatility": 0.002118834043290954,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 1.414,
+          "cpu_seconds": 1.359,
+          "total_return": 0.005482759113481839,
+          "total_return_with_warmup": 0.0054827591134818795,
+          "annualized_return": 0.0018462557061862323,
+          "sharpe_repo": -7.567894610963491,
+          "sharpe_daily": 0.7669934393512581,
+          "max_drawdown_repo": 0.0024596134464940096,
+          "max_drawdown_curve": 0.0024596134464940096,
+          "win_rate": 0.6,
+          "total_trades": 10,
+          "volatility": 0.0028752159487329563,
+          "curve_bars": 624
+        }
+      }
+    },
+    "rl_directional": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 7.448,
+          "cpu_seconds": 5.719,
+          "total_return": -0.5547049533162018,
+          "total_return_with_warmup": -0.560829568957905,
+          "annualized_return": -0.1485980690291418,
+          "sharpe_repo": -2.5951823990178258,
+          "sharpe_daily": -6.443674203285574,
+          "max_drawdown_repo": 0.5615235002546033,
+          "max_drawdown_curve": 0.554704953316202,
+          "win_rate": 0.29986431478968795,
+          "total_trades": 2211,
+          "volatility": 0.025027458371186435,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 3.517,
+          "cpu_seconds": 3.031,
+          "total_return": -0.32633866241075005,
+          "total_return_with_warmup": -0.33560424215644075,
+          "annualized_return": -0.1435359811494609,
+          "sharpe_repo": -1.543155252835963,
+          "sharpe_daily": -6.168490791135687,
+          "max_drawdown_repo": 0.3366540510169034,
+          "max_drawdown_curve": 0.32633866241075005,
+          "win_rate": 0.304383788254756,
+          "total_trades": 1209,
+          "volatility": 0.025255829342850818,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 3.009,
+          "cpu_seconds": 2.828,
+          "total_return": -0.2869602296304483,
+          "total_return_with_warmup": -0.2937383784319206,
+          "annualized_return": -0.12364570716009121,
+          "sharpe_repo": -4.333376011585771,
+          "sharpe_daily": -7.104356976321307,
+          "max_drawdown_repo": 0.29475911222441586,
+          "max_drawdown_curve": 0.288717054840938,
+          "win_rate": 0.3002461033634126,
+          "total_trades": 1219,
+          "volatility": 0.01891851334342407,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 5.697,
+          "cpu_seconds": 5.438,
+          "total_return": -0.20666009589559942,
+          "total_return_with_warmup": -0.21010537001125196,
+          "annualized_return": -0.04506297699542713,
+          "sharpe_repo": -2.0971765205164363,
+          "sharpe_daily": -1.817455192827411,
+          "max_drawdown_repo": 0.21424231241238992,
+          "max_drawdown_curve": 0.21366081180518504,
+          "win_rate": 0.4459520578923564,
+          "total_trades": 2211,
+          "volatility": 0.025245125391797504,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 3.019,
+          "cpu_seconds": 2.641,
+          "total_return": -0.09569317628853768,
+          "total_return_with_warmup": -0.09962035160925749,
+          "annualized_return": -0.0389859711081236,
+          "sharpe_repo": -1.0501849445341214,
+          "sharpe_daily": -1.5621427464917454,
+          "max_drawdown_repo": 0.1248541099994768,
+          "max_drawdown_curve": 0.12420645758134959,
+          "win_rate": 0.4507857733664185,
+          "total_trades": 1209,
+          "volatility": 0.025205328874429746,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 3.205,
+          "cpu_seconds": 3.031,
+          "total_return": -0.07013113112924807,
+          "total_return_with_warmup": -0.07293396572723825,
+          "annualized_return": -0.028331990016415346,
+          "sharpe_repo": -4.031770112212515,
+          "sharpe_daily": -1.5170820572043813,
+          "max_drawdown_repo": 0.08369328320814486,
+          "max_drawdown_curve": 0.08369328320814484,
+          "win_rate": 0.4380639868744873,
+          "total_trades": 1219,
+          "volatility": 0.01889188998509496,
+          "curve_bars": 624
+        }
+      }
+    },
+    "rl_portfolio_allocator": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 7.503,
+          "cpu_seconds": 6.359,
+          "total_return": 0.7251732746493196,
+          "total_return_with_warmup": 0.7251732746493197,
+          "annualized_return": 0.10518903901896846,
+          "sharpe_repo": 0.38973047854495835,
+          "sharpe_daily": 0.5157664546696911,
+          "max_drawdown_repo": 0.4998655076778914,
+          "max_drawdown_curve": 0.49986550767789134,
+          "win_rate": 0.7142857142857143,
+          "total_trades": 7,
+          "volatility": 0.30095483160285175,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 3.823,
+          "cpu_seconds": 3.594,
+          "total_return": 0.31399402815097965,
+          "total_return_with_warmup": 0.3139940281509797,
+          "annualized_return": 0.09609293768582926,
+          "sharpe_repo": 0.35089239942935646,
+          "sharpe_daily": 0.5003694662771363,
+          "max_drawdown_repo": 0.4998655076778914,
+          "max_drawdown_curve": 0.49986550767789134,
+          "win_rate": 1.0,
+          "total_trades": 7,
+          "volatility": 0.3268253654112392,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 3.577,
+          "cpu_seconds": 3.453,
+          "total_return": 0.279184193101794,
+          "total_return_with_warmup": 0.27918419310179393,
+          "annualized_return": 0.0866102853139104,
+          "sharpe_repo": 0.8286628494835782,
+          "sharpe_daily": 0.5014122560297564,
+          "max_drawdown_repo": 0.3001864993315909,
+          "max_drawdown_curve": 0.3001864993315909,
+          "win_rate": 0.5714285714285714,
+          "total_trades": 7,
+          "volatility": 0.27148423486780754,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 6.611,
+          "cpu_seconds": 6.078,
+          "total_return": 1.037135721031826,
+          "total_return_with_warmup": 1.0371357210318257,
+          "annualized_return": 0.1393998308123148,
+          "sharpe_repo": 0.4517277002184013,
+          "sharpe_daily": 0.6281986927652383,
+          "max_drawdown_repo": 0.4902257660051746,
+          "max_drawdown_curve": 0.49022576600517465,
+          "win_rate": 0.5714285714285714,
+          "total_trades": 7,
+          "volatility": 0.3001432008837503,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 3.458,
+          "cpu_seconds": 3.312,
+          "total_return": 0.3988430317464047,
+          "total_return_with_warmup": 0.3988430317464046,
+          "annualized_return": 0.11938215338065444,
+          "sharpe_repo": 0.38013254545346387,
+          "sharpe_daily": 0.5778956225358535,
+          "max_drawdown_repo": 0.4902257660051746,
+          "max_drawdown_curve": 0.49022576600517465,
+          "win_rate": 1.0,
+          "total_trades": 7,
+          "volatility": 0.3265505280467752,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 3.409,
+          "cpu_seconds": 3.219,
+          "total_return": 0.40002891178744937,
+          "total_return_with_warmup": 0.4000289117874493,
+          "annualized_return": 0.12020944574577992,
+          "sharpe_repo": 1.1895416835723926,
+          "sharpe_daily": 0.6357798958311525,
+          "max_drawdown_repo": 0.2925121744662548,
+          "max_drawdown_curve": 0.2925121744662548,
+          "win_rate": 0.7142857142857143,
+          "total_trades": 7,
+          "volatility": 0.27149353629305323,
+          "curve_bars": 624
+        }
+      }
+    },
+    "sentiment_ml": {
+      "skipped": "requires trained models and news predictions (no price-only run possible)"
+    },
+    "strategy_432_donchian": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 5.663,
+          "cpu_seconds": 5.406,
+          "total_return": 0.6104487919958692,
+          "total_return_with_warmup": 0.6975975009623208,
+          "annualized_return": 0.10707936924995243,
+          "sharpe_repo": 0.4404317906663802,
+          "sharpe_daily": 0.4970719454317802,
+          "max_drawdown_repo": 0.3289263014759256,
+          "max_drawdown_curve": 0.32892630147592566,
+          "win_rate": 0.5806451612903226,
+          "total_trades": 31,
+          "volatility": 0.25962915538713616,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 2.883,
+          "cpu_seconds": 2.641,
+          "total_return": 0.41527447963560293,
+          "total_return_with_warmup": 0.49186141884560525,
+          "annualized_return": 0.15804578896155586,
+          "sharpe_repo": 0.5115620537597361,
+          "sharpe_daily": 0.6567699176599691,
+          "max_drawdown_repo": 0.3289263014759256,
+          "max_drawdown_curve": 0.32892630147592566,
+          "win_rate": 0.6666666666666666,
+          "total_trades": 15,
+          "volatility": 0.2636144224407865,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 2.964,
+          "cpu_seconds": 2.828,
+          "total_return": 0.1305992976081758,
+          "total_return_with_warmup": 0.12746009792420895,
+          "annualized_return": 0.045055148638580435,
+          "sharpe_repo": 0.257391470779339,
+          "sharpe_daily": 0.3214813963388385,
+          "max_drawdown_repo": 0.218645665248938,
+          "max_drawdown_curve": 0.218645665248938,
+          "win_rate": 0.47058823529411764,
+          "total_trades": 17,
+          "volatility": 0.260375433196873,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 5.735,
+          "cpu_seconds": 5.391,
+          "total_return": 0.9981184425221703,
+          "total_return_with_warmup": 1.12112507105644,
+          "annualized_return": 0.15550669251156926,
+          "sharpe_repo": 0.5688459000445415,
+          "sharpe_daily": 0.6674615341322772,
+          "max_drawdown_repo": 0.31328129803433064,
+          "max_drawdown_curve": 0.31328129803433064,
+          "win_rate": 0.6129032258064516,
+          "total_trades": 31,
+          "volatility": 0.25778570188491423,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 2.898,
+          "cpu_seconds": 2.734,
+          "total_return": 0.5583756968113598,
+          "total_return_with_warmup": 0.6543112211402096,
+          "annualized_return": 0.2027945946497397,
+          "sharpe_repo": 0.6077839209354672,
+          "sharpe_daily": 0.8060657869387196,
+          "max_drawdown_repo": 0.31328129803433064,
+          "max_drawdown_curve": 0.31328129803433064,
+          "win_rate": 0.7333333333333333,
+          "total_trades": 15,
+          "volatility": 0.2624661521304718,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 3.215,
+          "cpu_seconds": 2.953,
+          "total_return": 0.27419764101680966,
+          "total_return_with_warmup": 0.27531767668387574,
+          "annualized_return": 0.09344914245449319,
+          "sharpe_repo": 0.4678807048760556,
+          "sharpe_daily": 0.5133255907253986,
+          "max_drawdown_repo": 0.20889022411363645,
+          "max_drawdown_curve": 0.20509482419870378,
+          "win_rate": 0.47058823529411764,
+          "total_trades": 17,
+          "volatility": 0.25770614273591885,
+          "curve_bars": 624
+        }
+      }
+    },
+    "ts_momentum": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 4.097,
+          "cpu_seconds": 3.781,
+          "total_return": -0.3261353818057199,
+          "total_return_with_warmup": -0.33536247936026103,
+          "annualized_return": -0.07442896636093903,
+          "sharpe_repo": -2.0184691149851934,
+          "sharpe_daily": -2.436206563773128,
+          "max_drawdown_repo": 0.3399379563453922,
+          "max_drawdown_curve": 0.3273527571495184,
+          "win_rate": 0.284,
+          "total_trades": 1000,
+          "volatility": 0.0324957979218767,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 2.053,
+          "cpu_seconds": 1.984,
+          "total_return": -0.12542770131356484,
+          "total_return_with_warmup": -0.13740305021985288,
+          "annualized_return": -0.051320198638754005,
+          "sharpe_repo": -2.3860263695977584,
+          "sharpe_daily": -1.5580033113698795,
+          "max_drawdown_repo": 0.1433201287763982,
+          "max_drawdown_curve": 0.12698607816692828,
+          "win_rate": 0.3113207547169811,
+          "total_trades": 530,
+          "volatility": 0.03424467551216313,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 2.257,
+          "cpu_seconds": 2.125,
+          "total_return": -0.23302137120398914,
+          "total_return_with_warmup": -0.23719611512846822,
+          "annualized_return": -0.0921201040523815,
+          "sharpe_repo": -2.5227225130161406,
+          "sharpe_daily": -3.4618521767420307,
+          "max_drawdown_repo": 0.2393174045797353,
+          "max_drawdown_curve": 0.2393174045797353,
+          "win_rate": 0.2554890219560878,
+          "total_trades": 501,
+          "volatility": 0.030156967615736177,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 3.999,
+          "cpu_seconds": 3.875,
+          "total_return": -0.0866586925375018,
+          "total_return_with_warmup": -0.08933691524650814,
+          "annualized_return": -0.017562015731963653,
+          "sharpe_repo": -0.7279038949998544,
+          "sharpe_daily": -0.5459653799663652,
+          "max_drawdown_repo": 0.12226304268228771,
+          "max_drawdown_curve": 0.1222630426822877,
+          "win_rate": 0.381,
+          "total_trades": 1000,
+          "volatility": 0.03254014861658896,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 2.313,
+          "cpu_seconds": 2.172,
+          "total_return": 0.025511339435710267,
+          "total_return_with_warmup": 0.02250419661278138,
+          "annualized_return": 0.007963917642951693,
+          "sharpe_repo": -0.27634916878035165,
+          "sharpe_daily": 0.31260109401954417,
+          "max_drawdown_repo": 0.04595347727791904,
+          "max_drawdown_curve": 0.04595347727791904,
+          "win_rate": 0.4169811320754717,
+          "total_trades": 530,
+          "volatility": 0.03429800408197312,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 2.173,
+          "cpu_seconds": 2.047,
+          "total_return": -0.11046129651847458,
+          "total_return_with_warmup": -0.10685325054242756,
+          "annualized_return": -0.039533178663878094,
+          "sharpe_repo": -1.4056537070762822,
+          "sharpe_daily": -1.5327479589192956,
+          "max_drawdown_repo": 0.12285732216315023,
+          "max_drawdown_curve": 0.12285732216315025,
+          "win_rate": 0.3532934131736527,
+          "total_trades": 501,
+          "volatility": 0.029888775932943146,
+          "curve_bars": 624
+        }
+      }
+    },
+    "volatility_targeting": {
+      "repo_default": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 4.328,
+          "cpu_seconds": 3.25,
+          "total_return": -0.09250986043773479,
+          "total_return_with_warmup": -0.10191167138012097,
+          "annualized_return": -0.0195207008890577,
+          "sharpe_repo": -2.2331185460091776,
+          "sharpe_daily": -0.8148901871898199,
+          "max_drawdown_repo": 0.11083939183377468,
+          "max_drawdown_curve": 0.11083939183377471,
+          "win_rate": 0.24861878453038674,
+          "total_trades": 905,
+          "volatility": 0.02318484116814104,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 1.679,
+          "cpu_seconds": 1.641,
+          "total_return": -0.020725992240286928,
+          "total_return_with_warmup": -0.030871500913461785,
+          "annualized_return": -0.010480997655930257,
+          "sharpe_repo": -1.9379658146792216,
+          "sharpe_daily": -0.310552658085148,
+          "max_drawdown_repo": 0.050332123928071695,
+          "max_drawdown_curve": 0.050332123928071695,
+          "win_rate": 0.26824034334763946,
+          "total_trades": 466,
+          "volatility": 0.0249025834775535,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 1.978,
+          "cpu_seconds": 1.828,
+          "total_return": -0.07731328624553835,
+          "total_return_with_warmup": -0.07774349532967928,
+          "annualized_return": -0.026932984621051127,
+          "sharpe_repo": -2.8158683771925768,
+          "sharpe_daily": -1.5375317352390467,
+          "max_drawdown_repo": 0.08461354775942094,
+          "max_drawdown_curve": 0.08461354775942094,
+          "win_rate": 0.2454728370221328,
+          "total_trades": 497,
+          "volatility": 0.02043715026191289,
+          "curve_bars": 624
+        }
+      },
+      "low_cost": {
+        "full": {
+          "status": "completed",
+          "wall_seconds": 3.106,
+          "cpu_seconds": 2.891,
+          "total_return": -0.013425545751302836,
+          "total_return_with_warmup": -0.01659773030363125,
+          "annualized_return": -0.003064964433298152,
+          "sharpe_repo": -1.0720728860162125,
+          "sharpe_daily": -0.10339133686643738,
+          "max_drawdown_repo": 0.05633507656010374,
+          "max_drawdown_curve": 0.05633507656010374,
+          "win_rate": 0.3160220994475138,
+          "total_trades": 905,
+          "volatility": 0.023164633925430674,
+          "curve_bars": 1249
+        },
+        "first_half": {
+          "status": "completed",
+          "wall_seconds": 1.719,
+          "cpu_seconds": 1.703,
+          "total_return": 0.02349607233644968,
+          "total_return_with_warmup": 0.020205171770301386,
+          "annualized_return": 0.006743900342220032,
+          "sharpe_repo": -0.8581938186415682,
+          "sharpe_daily": 0.37254563357366666,
+          "max_drawdown_repo": 0.037684951301765766,
+          "max_drawdown_curve": 0.037684951301765766,
+          "win_rate": 0.3283261802575107,
+          "total_trades": 466,
+          "volatility": 0.024858887921321755,
+          "curve_bars": 625
+        },
+        "second_half": {
+          "status": "completed",
+          "wall_seconds": 1.892,
+          "cpu_seconds": 1.75,
+          "total_return": -0.03757008248988847,
+          "total_return_with_warmup": -0.032535909019362444,
+          "annualized_return": -0.011096470815669033,
+          "sharpe_repo": -1.7699563352699237,
+          "sharpe_daily": -0.7270685160186378,
+          "max_drawdown_repo": 0.04529743519676251,
+          "max_drawdown_curve": 0.04529743519676251,
+          "win_rate": 0.3118712273641851,
+          "total_trades": 497,
+          "volatility": 0.020403981202487778,
+          "curve_bars": 624
+        }
+      }
+    }
+  },
+  "buy_and_hold_equal_weight": {
+    "full": {
+      "total_return": 1.1210227468414407,
+      "sharpe_daily": 0.6340066336463487,
+      "max_drawdown": 0.49044451044809345
+    },
+    "first_half": {
+      "total_return": 0.5749686744437323,
+      "sharpe_daily": 0.7216841923627056,
+      "max_drawdown": 0.49044451044809345
+    },
+    "second_half": {
+      "total_return": 0.4399034751340365,
+      "sharpe_daily": 0.6558547382895723,
+      "max_drawdown": 0.32238729334629174
+    }
+  },
+  "registered": [
+    "charter_execution_model",
+    "concordance_regime_synthesis",
+    "cross_sectional_ls",
+    "macd",
+    "mean_reversion",
+    "moving_average",
+    "pairs_trading",
+    "rl_directional",
+    "rl_portfolio_allocator",
+    "sentiment_ml",
+    "strategy_432_donchian",
+    "ts_momentum",
+    "volatility_targeting"
+  ],
+  "meta": {
+    "generated_at": "2026-12-26T07:04:09",
+    "initial_capital": 100000.0,
+    "periods": {
+      "full": [
+        "2022-01-03",
+        "2026-12-23"
+      ],
+      "first_half": [
+        "2022-01-03",
+        "2024-06-28"
+      ],
+      "second_half": [
+        "2024-07-01",
+        "2026-12-23"
+      ]
+    },
+    "cost_scenarios": {
+      "repo_default": {},
+      "low_cost": {
+        "commission_rate": 0.001,
+        "slippage_bps": 2.0
+      }
+    },
+    "dataset": {
+      "sha256_of_close_series": "242646fd0200fae1d7baa72dea835a27544157b22f4051a88ba57d7385d4ab6a",
+      "tickers": {
+        "AAPL": {
+          "bars": 1651,
+          "first": "2020-06-01",
+          "last": "2026-12-23"
+        },
+        "AMZN": {
+          "bars": 1651,
+          "first": "2020-06-01",
+          "last": "2026-12-23"
+        },
+        "GOOGL": {
+          "bars": 1651,
+          "first": "2020-06-01",
+          "last": "2026-12-23"
+        },
+        "META": {
+          "bars": 1651,
+          "first": "2020-06-01",
+          "last": "2026-12-23"
+        },
+        "MSFT": {
+          "bars": 1651,
+          "first": "2020-06-01",
+          "last": "2026-12-23"
+        },
+        "NVDA": {
+          "bars": 1651,
+          "first": "2020-06-01",
+          "last": "2026-12-23"
+        },
+        "TSLA": {
+          "bars": 1651,
+          "first": "2020-06-01",
+          "last": "2026-12-23"
+        }
+      }
+    },
+    "python": "3.11.9",
+    "platform": "win32"
+  }
+}

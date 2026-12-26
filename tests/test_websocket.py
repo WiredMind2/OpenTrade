@@ -222,6 +222,28 @@ class TestWebSocketEndpoints:
         active_connections.clear()
 
     @pytest.mark.asyncio
+    async def test_broadcast_chart_update_drops_failed_client(self):
+        """A client whose send fails is cleaned up instead of raising NameError."""
+        from backend.routes.websocket import broadcast_chart_update, subscribe_chart, chart_subscriptions, active_connections
+
+        chart_subscriptions.clear()
+        active_connections.clear()
+
+        broken_ws = AsyncMock()
+        broken_ws.send_json.side_effect = RuntimeError("connection closed")
+        active_connections.add(broken_ws)
+        subscribe_chart(broken_ws, "AAPL", "1D", "guid-broken")
+
+        result = await broadcast_chart_update("AAPL", "1D", {"time": 1640995200, "close": 102.0})
+
+        assert result["failed"] == 1
+        assert broken_ws not in chart_subscriptions
+        assert broken_ws not in active_connections
+
+        chart_subscriptions.clear()
+        active_connections.clear()
+
+    @pytest.mark.asyncio
     async def test_websocket_chart_subscription_messages(self):
         """Test WebSocket endpoint handles chart subscription messages."""
         from routes.websocket import websocket_endpoint, chart_subscriptions, subscribe_chart

@@ -15,6 +15,7 @@ Notes:
 import os
 import argparse
 import json
+import logging
 from pathlib import Path
 from dotenv import load_dotenv
 from backend.scripts.script_logger import logger

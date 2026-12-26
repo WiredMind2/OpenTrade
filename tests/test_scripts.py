@@ -198,8 +198,10 @@ class TestScriptEndpoints:
         assert data["status"] == "running"
 
     @patch('backend.routes.scripts.script_executions')
-    def test_get_pipeline_status_completed(self, mock_executions):
+    def test_get_pipeline_status_completed_from_store(self, mock_executions):
         """Test getting status of completed pipeline."""
+        execution_id = "test_pipeline_completed"
+        mock_executions.__contains__.return_value = True
         mock_executions.__getitem__.return_value = {
             "script_name": "run_pipeline",
             "status": "completed",
